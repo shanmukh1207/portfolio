@@ -5,7 +5,10 @@ const navLinks = document.querySelectorAll('.nav__link');
 
 if (navToggle) {
     navToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('show-menu');
+        const isOpen = navMenu.classList.toggle('show-menu');
+        const icon = navToggle.querySelector('i');
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-xmark', isOpen);
     });
 }
 
@@ -13,6 +16,9 @@ if (navToggle) {
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
         navMenu.classList.remove('show-menu');
+        const icon = navToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-xmark');
     });
 });
 
